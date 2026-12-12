@@ -1,0 +1,12 @@
+uvk1-Mooi contains modified software from losehu/uv-k5-firmware-custom
+(commit 49222a9f431a006dfaaaa665b839e4953b1a1882) and
+armel/uv-k1-k5v3-firmware-custom (F4HWN v4.3.2, including muzkr's K1 port).
+Original copyright notices are retained. The application and the K1 port
+are distributed under Apache License 2.0. Additional vendor and component
+licenses apply to the bundled CMSIS, Puya peripheral library, CherryUSB
+and printf sources. See LICENSE and the notices in those directories.
+Mooi changes adapt the application, board hardware bindings, storage,
+USB, RF control and display and supply a browser installer.
+
+Version 0.1.1 also uses the keyboard settling behavior and backlight PWM settings
+from the F4HWN K1 Fusion driver as references for its K1 input and lighting changes.
