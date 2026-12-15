@@ -17,3 +17,7 @@ https://github.com/iittu/uvk10pro-Olafi-firmware/tree/660001819f1be439accaa46f1c
 The K1 adaptation uses the resident font and preserves a clean end of message
 when redundant copies contain damaged padding. The receiver shares the F4HWN
 POCSAG decoder (Copyright 2026 Armel F4HWN, Apache License 2.0).
+
+Mooi 0.5.4 includes the Olafi Pager TX 1.2 overlay from
+https://github.com/iittu/uvk10pro-Olafi-firmware/tree/d6a20521a3aa5f3521341b4b70df5663fe646d1b/App/apps/pager_tx
+under the Apache License 2.0. BB Pager RX 1.1 is unchanged from 0.5.3.
