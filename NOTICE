@@ -10,3 +10,10 @@ USB, RF control and display and supply a browser installer.
 
 Version 0.1.1 also uses the keyboard settling behavior and backlight PWM settings
 from the F4HWN K1 Fusion driver as references for its K1 input and lighting changes.
+
+
+Mooi 0.5.3 includes a UV-K1 build of BB Pager RX 1.1 derived from
+https://github.com/iittu/uvk10pro-Olafi-firmware/tree/660001819f1be439accaa46f1cf8d6a952426849/App/apps/pager_rx
+The K1 adaptation uses the resident font and preserves a clean end of message
+when redundant copies contain damaged padding. The receiver shares the F4HWN
+POCSAG decoder (Copyright 2026 Armel F4HWN, Apache License 2.0).
