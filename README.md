@@ -1,12 +1,22 @@
-# uvk1-Mooi 0.5.4
+# uvk1-Mooi 0.5.5
 
-[标准版 UV-K1 在线刷机](https://iittu.github.io/uvk1-Mooi/?v=0.5.4) · [离线工作台](./index.html) · [主固件](./uvk1-Mooi-0.5.4.bin) · [校验](./SHA256SUMS)
+[标准版 UV-K1 在线刷机](https://iittu.github.io/uvk1-Mooi/?v=0.5.5) · [离线工作台](./index.html) · [主固件](./uvk1-Mooi-0.5.5.bin) · [校验](./SHA256SUMS)
 
-**标准版 UV-K1 · Pager TX 1.2**　修复中文传呼发给部分独立汉显机时正文错位的问题。Mooi 0.5.4 添加了新发送包的校验记录，继续兼容 Pager TX 1.1 和 BB Pager RX 1.0、1.1。接收端、其他 App 和字库未变。
+## 0.5.5 · 双守恢复
 
-1. 在桌面 Chrome 或 Edge 打开[工作台](https://iittu.github.io/uvk1-Mooi/?v=0.5.4#flash)，手台正常开机连接 USB，先备份配置并点击「读取校准」保存校准数据。
-2. 关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。确认机型为标准版 UV-K1。完成后松开 PTT，正常开机，点「读取固件版本（正常开机）」确认是 Mooi K1 0.5.4。
-3. 打开[只更新 Pager TX 1.2](https://iittu.github.io/uvk1-Mooi/?v=0.5.4&apps=pager_tx#apps)，点击「仅安装所选 App」，按手台提示授权，等待读回校验。无须卸载旧版。更新同名的 1.1 版时工作台先备份原槽，保留传呼号、速率和极性。
+标准版 UV-K1 双守收信结束后，恢复轮询的等待从 3.6 秒缩短到约 100 毫秒。信号持续期间仍留在当前信道。跟随回复模式下，对方松开 PTT 后自动跟随原信道的时间也会缩短，按 PTT 前请确认发射信道。
+
+从 0.5.4 升级只需刷主固件，App 和字库无需重装。先在正常开机时备份配置和校准，再关机按住 PTT 开机进入 DFU，刷写完成后正常开机核对版本。
+
+ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮询的等待时间，实际出声时间还需双机联测。
+
+## 0.5.4 · Pager TX 1.2
+
+　修复中文传呼发给部分独立汉显机时正文错位的问题。Mooi 0.5.4 添加了新发送包的校验记录，继续兼容 Pager TX 1.1 和 BB Pager RX 1.0、1.1。接收端、其他 App 和字库未变。
+
+1. 在桌面 Chrome 或 Edge 打开[工作台](https://iittu.github.io/uvk1-Mooi/?v=0.5.5#flash)，手台正常开机连接 USB，先备份配置并点击「读取校准」保存校准数据。
+2. 关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。确认机型为标准版 UV-K1。完成后松开 PTT，正常开机，点「读取固件版本（正常开机）」确认是 Mooi K1 0.5.5。
+3. 打开[只更新 Pager TX 1.2](https://iittu.github.io/uvk1-Mooi/?v=0.5.5&apps=pager_tx#apps)，点击「仅安装所选 App」，按手台提示授权，等待读回校验。无须卸载旧版。更新同名的 1.1 版时工作台先备份原槽，保留传呼号、速率和极性。
 4. 在「MENU → 应用 → Apps → Pager TX」按 `MENU` 核对传呼号。若拼音或汉字不全，先在工作台「检查并更新字库」。
 
 ## 中文发给哪种设备
@@ -23,7 +33,7 @@
 
 ## 接收中文传呼
 
-[单独安装 BB Pager RX 1.1](https://iittu.github.io/uvk1-Mooi/?v=0.5.4&apps=pager_rx#apps)。保持接收 App 在前台。K5 发来的无标记中文若显示成英文或符号，可按 `1` 切换当前消息的中英文解码。
+[单独安装 BB Pager RX 1.1](https://iittu.github.io/uvk1-Mooi/?v=0.5.5&apps=pager_rx#apps)。保持接收 App 在前台。K5 发来的无标记中文若显示成英文或符号，可按 `1` 切换当前消息的中英文解码。
 
 ## Pager TX 单次发射确认
 
@@ -39,9 +49,9 @@
 
 ## 传呼机安装和使用
 
-[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/uvk1-Mooi/?v=0.5.4&apps=pager#apps) · [按键和消息格式](https://github.com/iittu/uvk10pro-Olafi-firmware/blob/main/docs/pager.md)
+[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/uvk1-Mooi/?v=0.5.5&apps=pager#apps) · [按键和消息格式](https://github.com/iittu/uvk10pro-Olafi-firmware/blob/main/docs/pager.md)
 
-标准版 UV-K1 需要先更新 0.5.4 主固件。请先在正常开机时读取并保存校准备份。关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。刷完松开 PTT，正常开机。连接 USB，点「仅安装所选 App」，按手台提示授权。两款可单独选装，原有完整字库可复用。中文输入建议安装完整字库。
+标准版 UV-K1 需要先更新 0.5.5 主固件。请先在正常开机时读取并保存校准备份。关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。刷完松开 PTT，正常开机。连接 USB，点「仅安装所选 App」，按手台提示授权。两款可单独选装，原有完整字库可复用。中文输入建议安装完整字库。
 
 1. 两台手台选择获准使用的同频 FM 宽带直通信道。进入「MENU → 应用 → Apps」。收方打开 BB Pager RX，按 0 设置传呼号，MENU 保存，保持前台运行。
 2. 发方打开 Pager TX，按 MENU 输入相同号码并保存。默认号码 1234567。按 ✱ 切换数字、英文、中文和响铃，中文按 0 选短语，方向键切换，MENU 插入。按 PTT 预览，按屏幕提示在 10 秒内确认发送。EXIT 取消。
@@ -59,7 +69,7 @@
 * 设置和历史分别在外置 NOR 的 0x88000–0x8BFFF、0x8C000–0x8FFFF 追加写入，校验并读回。已有其他用途的扇区会跳过。SAVE ERR 表示本次设置未能确认写入，LOG ERR 表示历史读写失败。启动时恢复最近一份校验有效的设置。
 * 基础字形 1,003 个，完整字库可复用。双守、按键和屏幕图均为 ARM 回放，未测实机续航、射频时延或空口成功率。
 
-[查看工作台中的常驻 APRS和相关画面](https://iittu.github.io/uvk1-Mooi/?v=0.5.4#resident)
+![常驻 APRS](web/images/mooi-resident.png) ![历史报文](web/images/mooi-history.png) ![快捷回复](web/images/mooi-reply.png)
 
 ## 主页与外置应用
 
@@ -69,7 +79,7 @@
 * 收到位置后按 MENU 导航，按 3 打开多人罗盘，按 1 切换编号列表，左右切换追踪对象。最多保留 5 个不同呼号，重复位置只更新时间和坐标。Mic-E 模糊位置用区域中心估算并标记 ~。退出整条应用链后清空记录。
 * 多人导航继续使用外置应用。K1 不含 K10 蓝牙及手机定位。GPS 后台仅控制内接模块。旧版完整字库可以继续使用。屏幕图来自 ARM 回放。
 
-[查看工作台中的单守和相关画面](https://iittu.github.io/uvk1-Mooi/?v=0.5.4#team)
+![单守](web/images/mooi-name.png) ![双守](web/images/losehu-home.png) ![多人罗盘](web/images/mooi-team.png) ![呼号表](web/images/mooi-roster.png)
 
 ## 工程来源
 
@@ -101,7 +111,7 @@
 | 状态栏 | 问号表示正在等待数据或搜星，G 表示有有效定位。无效定位立即撤销，连续 15 秒无新定位也会过期。 |
 | GeoNav、APRS TX | 开启后台后优先使用实时坐标，失去定位后可使用已保存的固定坐标。不会因开启 GPS 自动发射，实时位置不覆盖原固定坐标。 |
 
-[查看工作台中的定位回放和相关画面](https://iittu.github.io/uvk1-Mooi/?v=0.5.4#gps)
+![定位回放](web/images/losehu-gps.png) ![详情回放](web/images/losehu-gps-details.png)
 
 截图来自 ARM 回放，使用合成 NMEA 数据。当前版本尚未在加装模块的 K1 上验证实际供电、定位、射频干扰、USB 时序或续航。
 
