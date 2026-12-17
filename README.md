@@ -1,6 +1,16 @@
-# uvk1-Mooi 0.5.5
+# uvk1-Mooi 0.5.7
 
-[标准版 UV-K1 在线刷机](https://iittu.github.io/uvk1-Mooi/?v=0.5.5) · [离线工作台](./index.html) · [主固件](./uvk1-Mooi-0.5.5.bin) · [校验](./SHA256SUMS)
+[标准版 UV-K1 在线刷机](https://iittu.github.io/uvk1-Mooi/?v=0.5.7) · [离线工作台](./index.html) · [主固件](./uvk1-Mooi-0.5.7.bin) · [校验](./SHA256SUMS)
+
+## 0.5.7 · 信道参数和最近来信
+
+标准版 UV-K1 的「信道名＋频率」改用三行，依次显示名称、频率和参数。信道与 VFO 都能看到调制方式、功率、带宽、收发亚音和有符号频差。+5.000 表示发射比接收高 5 MHz。R023N、T023I 分别表示接收正码和发射反码，T100.0 表示发射亚音 100.0 Hz。同频和未配置的亚音留空。
+
+双守时，收到能打开音频的信号后，对应行出现 LAST。它记住最近一次接收的通道和频率，随 A/B 换位，调离该频率后隐藏。下一次有效收信替换标记，重启清空。手动监听和扫描经过不计入。它不能判断对方是否专门呼叫你。
+
+合入 0.5.6 候选版的 SPI 等待超时保护，用于处理双守下切换信道时可能卡住的问题。已通过 ARM 模拟与网页流程测试，仍需实机确认。
+
+从 0.5.5 升级先备份配置和校准，只需更新主固件。App 和字库不用重装。
 
 ## 0.5.5 · 双守恢复
 
@@ -14,9 +24,9 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 
 　修复中文传呼发给部分独立汉显机时正文错位的问题。Mooi 0.5.4 添加了新发送包的校验记录，继续兼容 Pager TX 1.1 和 BB Pager RX 1.0、1.1。接收端、其他 App 和字库未变。
 
-1. 在桌面 Chrome 或 Edge 打开[工作台](https://iittu.github.io/uvk1-Mooi/?v=0.5.5#flash)，手台正常开机连接 USB，先备份配置并点击「读取校准」保存校准数据。
-2. 关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。确认机型为标准版 UV-K1。完成后松开 PTT，正常开机，点「读取固件版本（正常开机）」确认是 Mooi K1 0.5.5。
-3. 打开[只更新 Pager TX 1.2](https://iittu.github.io/uvk1-Mooi/?v=0.5.5&apps=pager_tx#apps)，点击「仅安装所选 App」，按手台提示授权，等待读回校验。无须卸载旧版。更新同名的 1.1 版时工作台先备份原槽，保留传呼号、速率和极性。
+1. 在桌面 Chrome 或 Edge 打开[工作台](https://iittu.github.io/uvk1-Mooi/?v=0.5.7#flash)，手台正常开机连接 USB，先备份配置并点击「读取校准」保存校准数据。
+2. 关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。确认机型为标准版 UV-K1。完成后松开 PTT，正常开机，点「读取固件版本（正常开机）」确认是 Mooi K1 0.5.7。
+3. 打开[只更新 Pager TX 1.2](https://iittu.github.io/uvk1-Mooi/?v=0.5.7&apps=pager_tx#apps)，点击「仅安装所选 App」，按手台提示授权，等待读回校验。无须卸载旧版。更新同名的 1.1 版时工作台先备份原槽，保留传呼号、速率和极性。
 4. 在「MENU → 应用 → Apps → Pager TX」按 `MENU` 核对传呼号。若拼音或汉字不全，先在工作台「检查并更新字库」。
 
 ## 中文发给哪种设备
@@ -33,7 +43,7 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 
 ## 接收中文传呼
 
-[单独安装 BB Pager RX 1.1](https://iittu.github.io/uvk1-Mooi/?v=0.5.5&apps=pager_rx#apps)。保持接收 App 在前台。K5 发来的无标记中文若显示成英文或符号，可按 `1` 切换当前消息的中英文解码。
+[单独安装 BB Pager RX 1.1](https://iittu.github.io/uvk1-Mooi/?v=0.5.7&apps=pager_rx#apps)。保持接收 App 在前台。K5 发来的无标记中文若显示成英文或符号，可按 `1` 切换当前消息的中英文解码。
 
 ## Pager TX 单次发射确认
 
@@ -49,9 +59,9 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 
 ## 传呼机安装和使用
 
-[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/uvk1-Mooi/?v=0.5.5&apps=pager#apps) · [按键和消息格式](https://github.com/iittu/uvk10pro-Olafi-firmware/blob/main/docs/pager.md)
+[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/uvk1-Mooi/?v=0.5.7&apps=pager#apps) · [按键和消息格式](https://github.com/iittu/uvk10pro-Olafi-firmware/blob/main/docs/pager.md)
 
-标准版 UV-K1 需要先更新 0.5.5 主固件。请先在正常开机时读取并保存校准备份。关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。刷完松开 PTT，正常开机。连接 USB，点「仅安装所选 App」，按手台提示授权。两款可单独选装，原有完整字库可复用。中文输入建议安装完整字库。
+标准版 UV-K1 需要先更新 0.5.7 主固件。请先在正常开机时读取并保存校准备份。关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。刷完松开 PTT，正常开机。连接 USB，点「仅安装所选 App」，按手台提示授权。两款可单独选装，原有完整字库可复用。中文输入建议安装完整字库。
 
 1. 两台手台选择获准使用的同频 FM 宽带直通信道。进入「MENU → 应用 → Apps」。收方打开 BB Pager RX，按 0 设置传呼号，MENU 保存，保持前台运行。
 2. 发方打开 Pager TX，按 MENU 输入相同号码并保存。默认号码 1234567。按 ✱ 切换数字、英文、中文和响铃，中文按 0 选短语，方向键切换，MENU 插入。按 PTT 预览，按屏幕提示在 10 秒内确认发送。EXIT 取消。
