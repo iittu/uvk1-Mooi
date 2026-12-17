@@ -21,3 +21,7 @@ POCSAG decoder (Copyright 2026 Armel F4HWN, Apache License 2.0).
 Mooi 0.5.4 includes the Olafi Pager TX 1.2 overlay from
 https://github.com/iittu/uvk10pro-Olafi-firmware/tree/d6a20521a3aa5f3521341b4b70df5663fe646d1b/App/apps/pager_tx
 under the Apache License 2.0. BB Pager RX 1.1 is unchanged from 0.5.3.
+
+Full Watch (FR/FW) in Mooi 0.6.0 adapts the F4HWN Fusion v7.0.0
+watch cycle and foreground promotion for the K1 layout and reply timing.
+Source: https://github.com/armel/uv-k1-k5v3-firmware-custom/tree/f6f34cbc3e10dd688f8348cc7f4300a859064621

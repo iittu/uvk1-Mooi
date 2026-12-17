@@ -1,6 +1,20 @@
-# uvk1-Mooi 0.5.8
+# uvk1-Mooi 0.6.0
 
-[标准版 UV-K1 在线刷机](https://iittu.github.io/uvk1-Mooi/?v=0.5.8) · [离线工作台](./index.html) · [主固件](./uvk1-Mooi-0.5.8.bin) · [校验](./SHA256SUMS)
+[标准版 UV-K1 在线刷机](https://iittu.github.io/uvk1-Mooi/?v=0.6.0) · [离线工作台](./index.html) · [主固件](./uvk1-Mooi-0.6.0.bin) · [校验](./SHA256SUMS)
+
+## 0.6.0 · FR / FW 四守
+
+标准版 UV-K1 可在 A、B 两路之外，再轮流值守两个已存信道。升级保留原来的收发模式。已装 0.5.8 的机器先备份配置和校准，只需刷写主固件，原有字库和 App 可继续使用。
+
+1. 在「MENU → 扫描 → 优先信道1 / 优先信道2」中分别选好两个信道，按 MENU 保存。可用左右键选择或输入 001–200，输入 000 关闭。两个设置独立保存，不改变原扫描列表。
+2. 进入「MENU → 电台 → 收发模式」，选择 **FR 四守应答** 或 **FW 四守主发**，按 MENU 确认。待机时屏幕中央列出后台信道，TX:A 或 TX:B 表示按下 PTT 将使用的行。
+3. **FR** 按最近一次有效收信的信道应答，保留该信道的频差和发射亚音。后台来信会临时移到上行。**FW** 按 PTT 固定从主信道发射，后台来信会临时移到下行。两种模式都保留原来的 A、B 设置。待机时短按 EXIT 恢复原来的两行并回到主信道发射，Fn+2 切换主信道。
+
+例如，A 为 001，B 为 002，优先信道为 007 和 200。收到 007 后，FR 的 PTT 目标是 007，FW 的目标仍为 001。只开启一个有效优先信道时显示 TRIPLE WATCH，两个都无效时显示 DUAL WATCH。空信道、重复信道号和已在 A/B 的信道号会跳过。
+
+[查看四守设置与 FR、FW 主屏对照](https://iittu.github.io/uvk1-Mooi/?v=0.6.0#watch)
+
+四守沿用 [F4HWN Fusion 的轮询和前台切换逻辑](https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki/Radio-operation#full-watch-fr-and-fw)。单接收机依次切换频率，正常待机时每路约 100 毫秒。收信期间停留在当前信道，其他信道上的短呼叫可能漏听。扫描和手动监听期间暂停轮询。基础字库无损压缩后包含 1,005 个字形。屏幕图取自 ARM 回放，实际出声时间和空口收发仍待实机确认。
 
 ## 0.5.8 · 大字信道名
 
@@ -32,9 +46,9 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 
 　修复中文传呼发给部分独立汉显机时正文错位的问题。Mooi 0.5.4 添加了新发送包的校验记录，继续兼容 Pager TX 1.1 和 BB Pager RX 1.0、1.1。接收端、其他 App 和字库未变。
 
-1. 在桌面 Chrome 或 Edge 打开[工作台](https://iittu.github.io/uvk1-Mooi/?v=0.5.8#flash)，手台正常开机连接 USB，先备份配置并点击「读取校准」保存校准数据。
-2. 关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。确认机型为标准版 UV-K1。完成后松开 PTT，正常开机，点「读取固件版本（正常开机）」确认是 Mooi K1 0.5.8。
-3. 打开[只更新 Pager TX 1.2](https://iittu.github.io/uvk1-Mooi/?v=0.5.8&apps=pager_tx#apps)，点击「仅安装所选 App」，按手台提示授权，等待读回校验。无须卸载旧版。更新同名的 1.1 版时工作台先备份原槽，保留传呼号、速率和极性。
+1. 在桌面 Chrome 或 Edge 打开[工作台](https://iittu.github.io/uvk1-Mooi/?v=0.6.0#flash)，手台正常开机连接 USB，先备份配置并点击「读取校准」保存校准数据。
+2. 关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。确认机型为标准版 UV-K1。完成后松开 PTT，正常开机，点「读取固件版本（正常开机）」确认是 Mooi K1 0.6.0。
+3. 打开[只更新 Pager TX 1.2](https://iittu.github.io/uvk1-Mooi/?v=0.6.0&apps=pager_tx#apps)，点击「仅安装所选 App」，按手台提示授权，等待读回校验。无须卸载旧版。更新同名的 1.1 版时工作台先备份原槽，保留传呼号、速率和极性。
 4. 在「MENU → 应用 → Apps → Pager TX」按 `MENU` 核对传呼号。若拼音或汉字不全，先在工作台「检查并更新字库」。
 
 ## 中文发给哪种设备
@@ -51,7 +65,7 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 
 ## 接收中文传呼
 
-[单独安装 BB Pager RX 1.1](https://iittu.github.io/uvk1-Mooi/?v=0.5.8&apps=pager_rx#apps)。保持接收 App 在前台。K5 发来的无标记中文若显示成英文或符号，可按 `1` 切换当前消息的中英文解码。
+[单独安装 BB Pager RX 1.1](https://iittu.github.io/uvk1-Mooi/?v=0.6.0&apps=pager_rx#apps)。保持接收 App 在前台。K5 发来的无标记中文若显示成英文或符号，可按 `1` 切换当前消息的中英文解码。
 
 ## Pager TX 单次发射确认
 
@@ -67,9 +81,9 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 
 ## 传呼机安装和使用
 
-[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/uvk1-Mooi/?v=0.5.8&apps=pager#apps) · [按键和消息格式](https://github.com/iittu/uvk10pro-Olafi-firmware/blob/main/docs/pager.md)
+[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/uvk1-Mooi/?v=0.6.0&apps=pager#apps) · [按键和消息格式](https://github.com/iittu/uvk10pro-Olafi-firmware/blob/main/docs/pager.md)
 
-标准版 UV-K1 需要先更新 0.5.8 主固件。请先在正常开机时读取并保存校准备份。关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。刷完松开 PTT，正常开机。连接 USB，点「仅安装所选 App」，按手台提示授权。两款可单独选装，原有完整字库可复用。中文输入建议安装完整字库。
+标准版 UV-K1 需要先更新 0.6.0 主固件。请先在正常开机时读取并保存校准备份。关机后按住 PTT 开机进入 DFU，点击「选择设备并刷写」。刷完松开 PTT，正常开机。连接 USB，点「仅安装所选 App」，按手台提示授权。两款可单独选装，原有完整字库可复用。中文输入建议安装完整字库。
 
 1. 两台手台选择获准使用的同频 FM 宽带直通信道。进入「MENU → 应用 → Apps」。收方打开 BB Pager RX，按 0 设置传呼号，MENU 保存，保持前台运行。
 2. 发方打开 Pager TX，按 MENU 输入相同号码并保存。默认号码 1234567。按 ✱ 切换数字、英文、中文和响铃，中文按 0 选短语，方向键切换，MENU 插入。按 PTT 预览，按屏幕提示在 10 秒内确认发送。EXIT 取消。
@@ -87,17 +101,17 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 * 设置和历史分别在外置 NOR 的 0x88000–0x8BFFF、0x8C000–0x8FFFF 追加写入，校验并读回。已有其他用途的扇区会跳过。SAVE ERR 表示本次设置未能确认写入，LOG ERR 表示历史读写失败。启动时恢复最近一份校验有效的设置。
 * 基础字形 1,003 个，完整字库可复用。双守、按键和屏幕图均为 ARM 回放，未测实机续航、射频时延或空口成功率。
 
-![常驻 APRS](web/images/mooi-resident.png) ![历史报文](web/images/mooi-history.png) ![快捷回复](web/images/mooi-reply.png)
+[查看常驻 APRS 与历史回复](https://iittu.github.io/uvk1-Mooi/?v=0.6.0#resident)
 
 ## 主页与外置应用
 
 * 单守使用独立全屏布局，显示当前信道名、实际频率和参数。双守固定上 A 下 B，Fn+2 交换屏幕内容，底层信道和 VFO 标识保持不变。长按 3 和 Fn+3 仍切换 VFO 与信道。
-* 13 个分类共 60 项。定位分类包含位置、GPS 后台、APRS RX、APRS Edit 与 APRS。应用列表可预览安装数。原有全局菜单数字编号不变。
+* 13 个分类共 62 项。定位分类包含位置、GPS 后台、APRS RX、APRS Edit 与 APRS。应用列表可预览安装数。原有全局菜单数字编号不变。
 * 正常开机点击网页「更新 APRS 与导航」，配套安装 APRS RX 1.8 和 GeoNav 0.8。按 0 选自动、MEM、GPS。自动模式优先实时定位，手动模式等待指定来源。固定位置由 APRS Edit 和 APRS TX 单独设置。信标配置不会被导航选择改写。
 * 收到位置后按 MENU 导航，按 3 打开多人罗盘，按 1 切换编号列表，左右切换追踪对象。最多保留 5 个不同呼号，重复位置只更新时间和坐标。Mic-E 模糊位置用区域中心估算并标记 ~。退出整条应用链后清空记录。
 * 多人导航继续使用外置应用。K1 不含 K10 蓝牙及手机定位。GPS 后台仅控制内接模块。旧版完整字库可以继续使用。屏幕图来自 ARM 回放。
 
-![单守](web/images/mooi-name.png) ![双守](web/images/losehu-home.png) ![多人罗盘](web/images/mooi-team.png) ![呼号表](web/images/mooi-roster.png)
+[查看主屏与多人导航](https://iittu.github.io/uvk1-Mooi/?v=0.6.0#team)
 
 ## 工程来源
 
@@ -129,7 +143,7 @@ ARM 模拟已验证 A、B 双向切换和持续收信。100 毫秒是恢复轮�
 | 状态栏 | 问号表示正在等待数据或搜星，G 表示有有效定位。无效定位立即撤销，连续 15 秒无新定位也会过期。 |
 | GeoNav、APRS TX | 开启后台后优先使用实时坐标，失去定位后可使用已保存的固定坐标。不会因开启 GPS 自动发射，实时位置不覆盖原固定坐标。 |
 
-![定位回放](web/images/losehu-gps.png) ![详情回放](web/images/losehu-gps-details.png)
+[查看定位界面](https://iittu.github.io/uvk1-Mooi/?v=0.6.0#gps)
 
 截图来自 ARM 回放，使用合成 NMEA 数据。当前版本尚未在加装模块的 K1 上验证实际供电、定位、射频干扰、USB 时序或续航。
 
